@@ -1,0 +1,40 @@
+{
+  "local": {
+    "label": "local example",
+    "siteUrl": "https://example.local",
+    "transport": { "type": "local", "webRoot": "/path/to/htdocs", "privateRoot": "/path/to" },
+    "dbCredentials": { "mode": "wp-config" },
+    "serverSecret": { "mode": "file" },
+    "allowWrite": true,
+    "allowRun": true,
+    "tablePrefix": "wp_"
+  },
+  "staging": {
+    "label": "staging example (SFTP, writes and wp_run allowed)",
+    "siteUrl": "https://staging.example.com",
+    "transport": { "type": "sftp", "host": "<host>", "port": 22, "webRoot": "/www", "privateRoot": "/" },
+    "dbCredentials": {
+      "mode": "include",
+      "includePath": "../secrets.php",
+      "constants": { "name": "DB_NAME", "user": "DB_USER", "password": "DB_PASSWORD", "host": "DB_HOST" }
+    },
+    "serverSecret": { "mode": "env", "name": "SITE_WRB_SECRET" },
+    "allowWrite": true,
+    "allowRun": true,
+    "tablePrefix": "wp_"
+  },
+  "production": {
+    "label": "production example (SFTP, closed: read-only)",
+    "siteUrl": "https://www.example.com",
+    "transport": { "type": "sftp", "host": "<host>", "port": 22, "webRoot": "/www", "privateRoot": "/" },
+    "dbCredentials": {
+      "mode": "include",
+      "includePath": "../secrets.php",
+      "constants": { "name": "DB_NAME", "user": "DB_USER", "password": "DB_PASSWORD", "host": "DB_HOST" }
+    },
+    "serverSecret": { "mode": "env", "name": "SITE_WRB_SECRET" },
+    "allowWrite": false,
+    "allowRun": false,
+    "tablePrefix": "wp_"
+  }
+}

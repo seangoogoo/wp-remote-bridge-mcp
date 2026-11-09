@@ -1,0 +1,34 @@
+{
+  "name": "wp-remote-bridge-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server + PHP bridge for controlled, audited, reversible access to a WordPress site on SFTP-only shared hosting (no SSH, no WP-CLI, no remote MySQL).",
+  "keywords": ["mcp", "model-context-protocol", "wordpress", "sftp", "ftp", "mysql", "bridge"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/seangoogoo/wp-remote-bridge-mcp.git" },
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "dev": "tsx src/index.ts",
+    "gen-secret": "tsx scripts/gen-secret.ts"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "basic-ftp": "^6.2.6",
+    "ssh2-sftp-client": "^12.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/ssh2-sftp-client": "^9.0.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

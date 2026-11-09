@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.envrc
+envs.json
+*.log
+
+# Documentation propre au projet (non publiée)
+docs/private/
