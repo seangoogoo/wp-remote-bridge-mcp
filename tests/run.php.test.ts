@@ -181,6 +181,17 @@ describe.skipIf(!hasPhpAndDb())('run.php', () => {
     expect(json?.output).toEqual(['start', "WP_CLI::runcommand() non pris en charge"]);
   });
 
+  it('lets a script declare a WP-CLI command class (extensions such as Redirection do it at load)', async () => {
+    const hash = deployScript(
+      h,
+      'cli-command.php',
+      `<?php\nclass Wrb_Test_Cli extends WP_CLI_Command {}\nWP_CLI::add_command('wrb-test', 'Wrb_Test_Cli');\nWP_CLI::log('ok');\n`,
+    );
+    const { status, json } = await h.call('run', 'wp.run', { script: 'cli-command.php', sha256: hash, confirm: 'test' });
+    expect(status).toBe(200);
+    expect(json).toMatchObject({ ok: true, status: 'success', output: ['ok'] });
+  });
+
   it.each([
     ['an exception during wp-load.php', 'load-throw.php', `<?php\nWP_CLI::log('never');\n`, { WRB_FIXTURE_THROW_ON_LOAD: 1 }, 'exception pendant le chargement de WordPress : extension cassée au chargement'],
     ['exit in the script', 'exit.php', `<?php\nWP_CLI::log('start');\nexit;\n`, {}, 'arrêt prématuré (exit/die) pendant wp-load.php ou le script'],

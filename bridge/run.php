@@ -139,6 +139,11 @@ final class WP_CLI
     }
 }
 
+// Classe parente des commandes WP-CLI : des extensions (Redirection…) en héritent au chargement.
+abstract class WP_CLI_Command
+{
+}
+
 /** Déplace tout texte déjà envoyé par echo (depuis le dernier appel) dans la sortie capturée, pour préserver l'ordre. */
 function wrb_run_flush_echo(): void
 {
